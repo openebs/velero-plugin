@@ -1,10 +1,12 @@
----
-apiVersion: apps/v1beta1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   namespace: velero
   name: velero
 spec:
+  selector:
+    matchLabels:
+      component: velero
   replicas: 1
   template:
     metadata:
